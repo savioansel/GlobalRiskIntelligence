@@ -10,6 +10,10 @@ from lightgbm import LGBMRegressor
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 import joblib
 
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+
 # Set random seed for reproducibility
 np.random.seed(42)
 
@@ -183,6 +187,56 @@ def train_isolation_forest(module="aviation"):
     
     return model_path
 
+
+def generate_model_comparison_graph(module, X_test, y_test, best_xgb, best_lgb, best_cat):
+    print("Generating model comparison graph...")
+    
+    # 1. Get predictions from all three models
+    preds_xgb = best_xgb.predict(X_test)
+    preds_lgb = best_lgb.predict(X_test)
+    preds_cat = best_cat.predict(X_test)
+    
+    # Calculate the ensemble (average)
+    preds_ensemble = (preds_xgb + preds_lgb + preds_cat) / 3.0
+
+    # 2. Calculate the ERROR (Predicted Risk - Actual Risk)
+    # This shows which model is over-predicting or under-predicting
+    err_xgb = preds_xgb - y_test
+    err_lgb = preds_lgb - y_test
+    err_cat = preds_cat - y_test
+    err_ens = preds_ensemble - y_test
+
+    # 3. Create a Pandas DataFrame for Seaborn plotting
+    plot_data = pd.DataFrame({
+        'Model': ['XGBoost']*len(err_xgb) + ['LightGBM']*len(err_lgb) + ['CatBoost']*len(err_cat) + ['Ensemble']*len(err_ens),
+        'Prediction Error (Points)': np.concatenate([err_xgb, err_lgb, err_cat, err_ens])
+    })
+    
+    # 4. Plotting
+    plt.figure(figsize=(10, 6))
+    sns.set_theme(style="whitegrid")
+    
+    # A Violin plot shows the distribution and density of the errors
+    ax = sns.violinplot(x="Model", y="Prediction Error (Points)", data=plot_data, 
+                        palette="muted", inner="quartile")
+    
+    plt.axhline(0, color='red', linestyle='--', linewidth=2, label="Perfect Prediction")
+    plt.title("Model Variance: XGBoost vs LightGBM vs CatBoost", fontsize=16, fontweight='bold')
+    plt.ylabel("Error (Predicted Score - Actual Score)", fontsize=12)
+    plt.xlabel("Algorithm", fontsize=12)
+    plt.legend()
+    
+    # Save the plot to your directory
+    plt.tight_layout()
+    plt.savefig("model_comparison.png", dpi=300)
+    print("Graph saved successfully as 'model_comparison.png'!")
+
+# --- How to call this in your existing train_models.py ---
+# Right after you define `ensemble = VotingRegressor(...)` in your script, 
+# you can call the function like this:
+#generate_model_comparison_graph(X_test, y_test, best_xgb, best_lgb, best_cat)
+
+
 def train_ensemble_model(module="aviation"):
     print(f"\n--- Training {module.capitalize()} Model (Production Grade) ---")
     df, feature_names = generate_production_grade_data(num_samples=15000, module=module)
@@ -252,6 +306,8 @@ def train_ensemble_model(module="aviation"):
     joblib.dump(ensemble, model_path)
     print(f"Saved optimized model to {model_path}")
     
+    generate_model_comparison_graph(module, X_test, y_test, best_xgb, best_lgb, best_cat)
+    
     return {"mae": mae, "mse": mse, "r2": r2, "path": model_path}
 
 if __name__ == "__main__":
@@ -270,3 +326,6 @@ if __name__ == "__main__":
     with open("models/metrics.json", "w") as f:
         json.dump(results, f, indent=4)
     print("\n[SUCCESS] Production Training Complete.")
+
+
+

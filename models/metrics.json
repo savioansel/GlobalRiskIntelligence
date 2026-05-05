@@ -1,0 +1,20 @@
+{
+    "aviation": {
+        "mae": 1.685551306243211,
+        "mse": 4.473769232640921,
+        "r2": 0.9648923410070077,
+        "path": "models/aviation_ensemble.pkl"
+    },
+    "maritime": {
+        "mae": 2.5548232725469275,
+        "mse": 10.22740819473164,
+        "r2": 0.9349294231832938,
+        "path": "models/maritime_ensemble.pkl"
+    },
+    "railway": {
+        "mae": 1.7021116381508545,
+        "mse": 4.686065793127771,
+        "r2": 0.9536913578579964,
+        "path": "models/railway_ensemble.pkl"
+    }
+}
