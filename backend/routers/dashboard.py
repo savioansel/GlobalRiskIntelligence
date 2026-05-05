@@ -36,21 +36,21 @@ class DashboardSummary(BaseModel):
 
 INTEL_FEED = [
     {"domain": "SEA",  "severity": "CRITICAL", "time": "14:20 UTC",
-     "text": "Taiwan Strait: Unscheduled naval drills causing minor diversion delays and increased war risk premiums."},
+    "text": "Taiwan Strait: Unscheduled naval drills causing minor diversion delays and increased war risk premiums."},
     {"domain": "AIR",  "severity": "HIGH",     "time": "12:45 UTC",
-     "text": "New drone sightings near major European hub; temporary ground stop extended for all cargo flights."},
+    "text": "New drone sightings near major European hub; temporary ground stop extended for all cargo flights."},
     {"domain": "RAIL", "severity": "HIGH",   "time": "11:10 UTC",
-     "text": "US East Coast freight rail operators vote to strike later this month. Shippers advised to seek alternative modes."},
+    "text": "US East Coast freight rail operators vote to strike later this month. Shippers advised to seek alternative modes."},
     {"domain": "SEA",  "severity": "MEDIUM",     "time": "09:30 UTC",
-     "text": "Panama Canal drought restrictions updated: maximum draft reduced by an additional foot, affecting fully loaded Panamax vessels."},
+    "text": "Panama Canal drought restrictions updated: maximum draft reduced by an additional foot, affecting fully loaded Panamax vessels."},
     {"domain": "RAIL", "severity": "MEDIUM", "time": "08:15 UTC",
-     "text": "Germany: Signal failure near Frankfurt causes widespread logistics backlog across Central Europe."},
+    "text": "Germany: Signal failure near Frankfurt causes widespread logistics backlog across Central Europe."},
     {"domain": "AIR",  "severity": "WARNING",     "time": "06:40 UTC",
-     "text": "Severe winter storms in US Midwest causing major cargo flight cancellations based out of ORD and SDF."},
+    "text": "Severe winter storms in US Midwest causing major cargo flight cancellations based out of ORD and SDF."},
     {"domain": "SEA",  "severity": "LOW", "time": "04:55 UTC",
-     "text": "Suez Canal transits increasing; wait times normalizing after recent backlog clearance."},
+    "text": "Suez Canal transits increasing; wait times normalizing after recent backlog clearance."},
     {"domain": "SEA",  "severity": "CRITICAL",     "time": "03:20 UTC",
-     "text": "Cyberattack on major terminal operator leads to manual cargo processing at select US ports."},
+    "text": "Cyberattack on major terminal operator leads to manual cargo processing at select US ports."},
 ]
 
 RISK_TREND = {
@@ -94,7 +94,7 @@ def get_summary():
         avg_risk = int(total_risk / total_records)
         # We'll use 1/1000th of value as "Value at Risk" for demo, or keep it simple
         val_at_risk_m = round(total_insured_value / 1_000_000, 1)
-             
+            
         return DashboardSummary(
             active_critical_alerts=active_critical,
             avg_portfolio_risk=avg_risk,

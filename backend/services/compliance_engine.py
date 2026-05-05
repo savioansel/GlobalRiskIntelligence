@@ -2,7 +2,7 @@
 Policy Compliance Engine — Evaluates vessel behavior against insurance policies in real time.
 
 Implements the coverage lifecycle state machine:
-  ACTIVE → WARNING → BREACH → VOID
+ACTIVE → WARNING → BREACH → VOID
 
 Each violation scenario triggers escalation with configurable thresholds for warnings, breaches, and voids.
 """

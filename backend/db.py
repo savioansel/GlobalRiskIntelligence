@@ -16,7 +16,8 @@ if not SUPABASE_URL or not SUPABASE_KEY:
 
 def _fetch_from_supabase(table: str, params: dict):
     if not SUPABASE_URL or not SUPABASE_KEY:
-        raise HTTPException(status_code=500, detail="Database connection not configured")
+        print(f"Warning: Supabase not configured; skipping fetch for {table}")
+        return None
     headers = {
         "apikey": SUPABASE_KEY,
         "Authorization": f"Bearer {SUPABASE_KEY}",
@@ -31,7 +32,8 @@ def _fetch_from_supabase(table: str, params: dict):
             return data[0]
         return None
     except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Database fetch error: {str(e)}")
+        print(f"Warning: Supabase fetch failed for {table}: {e}")
+        return None
 
 def fetch_aviation_flight(origin_icao: str, destination_icao: str):
     """Fetch flight data from Supabase replacing hardcoded defaults."""
